@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import BookingForm from './BookingForm.jsx';
+import DateInput from './DateInput.jsx';
 import {getJson} from './api.js';
 import {formatDate, todayIso} from './date.js';
 import './styles.css';
@@ -93,10 +94,9 @@ function App() {
         {page === 'rooms' && (
           <>
             <div className="date-toolbar">
-              <label className="date-picker">Ngày
-                <input type="date" value={selectedDate} onChange={(event) => setSelectedDate(event.target.value)} lang="vi-VN" aria-label="Chọn ngày xem phòng" />
+              <label className="date-picker">Ngày:
+                <DateInput label="Chọn ngày xem phòng" value={selectedDate} onChange={(event) => setSelectedDate(event.target.value || todayIso())} />
               </label>
-              <span className="selected-date">Đang xem: {formatDate(selectedDate)}</span>
             </div>
             {roomsError && <p className="message message-error" role="alert">{roomsError}</p>}
             {listError && <p className="message message-error" role="alert">{listError}</p>}

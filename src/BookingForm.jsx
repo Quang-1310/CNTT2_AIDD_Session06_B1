@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {getJson} from './api.js';
-import {formatDate} from './date.js';
+import DateInput from './DateInput.jsx';
 
 export default function BookingForm({rooms, initialRoomId, initialDate, onBooked}) {
   const [form, setForm] = useState({
@@ -57,8 +57,7 @@ export default function BookingForm({rooms, initialRoomId, initialDate, onBooked
         <input {...field('title')} required maxLength="120" placeholder="Nhập tên cuộc họp" />
       </label>
       <label>Ngày
-        <input type="date" {...field('date')} required lang="vi-VN" />
-        <span className="date-hint">{formatDate(form.date)}</span>
+        <DateInput label="Ngày đặt phòng" {...field('date')} required />
       </label>
       <div className="time-fields">
         <label>Từ
